@@ -8,7 +8,7 @@ on:
     branches: [main]
 
 env:
-  LOCAL_IMAGE: localhost/myapp:${{ github.sha }}
+  LOCAL_IMAGE: 172.22.8.112/myapp:${{ github.sha }}
   REMOTE_IMAGE: docker.io/${{ vars.DOCKERHUB_USERNAME }}/myapp
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
         run: |
           podman run -d --name smoke -p 8080:8080 $LOCAL_IMAGE
           sleep 3
-          curl -f http://localhost:8080/health
+          curl -f http://172.22.8.112:8080/health
           podman rm -f smoke
 
       - name: Simpan image sebagai arsip
